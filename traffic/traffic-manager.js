@@ -1,32 +1,32 @@
-const TrafficDb = require('./traffic-db');
+const EventCounter = require('./event-counter');
 
-class TrafficManager {
+class TrafficStatsManager {
   constructor(intervalMs, maxIntervals) {
     this.intervalMs = intervalMs;
     this.maxIntervals = maxIntervals;
-    this.trafficDbMap = new Map();
+    this.eventCounterMap = new Map();
   }
 
   addEvent(eventType, currentTimeMs = null) {
-    if (!this.trafficDbMap.has(eventType)) {
-      const newTdb = new TrafficDb(this.intervalMs, this.maxIntervals, currentTimeMs);
-      this.trafficDbMap.set(eventType, newTdb);
+    if (!this.eventCounterMap.has(eventType)) {
+      const newTdb = new EventCounter(this.intervalMs, this.maxIntervals, currentTimeMs);
+      this.eventCounterMap.set(eventType, newTdb);
     }
-    const tdb = this.trafficDbMap.get(eventType);
+    const tdb = this.eventCounterMap.get(eventType);
     tdb.addEvent(currentTimeMs);
   }
 
   countEvents(eventType, periodMs, currentTimeMs = null) {
-    if (!this.trafficDbMap.has(eventType)) {
+    if (!this.eventCounterMap.has(eventType)) {
       return 0;
     }
-    const tdb = this.trafficDbMap.get(eventType);
+    const tdb = this.eventCounterMap.get(eventType);
     return tdb.countEvents(periodMs, currentTimeMs);
   }
 
   getEventRates(periodSec, currentTimeMs = null) {
     const rates = {};
-    for (const eventType of this.trafficDbMap.keys()) {
+    for (const eventType of this.eventCounterMap.keys()) {
       let rate = -1;
       if (periodSec > 0) {
         const count = this.countEvents(eventType, periodSec * 1000, currentTimeMs);
@@ -40,4 +40,4 @@ class TrafficManager {
   }
 }
 
-module.exports = TrafficManager;
+module.exports = TrafficStatsManager;
