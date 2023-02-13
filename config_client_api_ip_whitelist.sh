@@ -2,11 +2,11 @@
 
 function usage() {
     printf "\n"
-    printf "Usage: bash config_client_api_ip_whitelist_gcp.sh [dev|staging|sandbox|exp|spring|summer|mainnet] [get|add|remove] [<IP Address]\n"
-    printf "Example: bash config_client_api_ip_whitelist_gcp.sh dev get\n"
-    printf "Example: bash config_client_api_ip_whitelist_gcp.sh dev add 32.190.239.181\n"
-    printf "Example: bash config_client_api_ip_whitelist_gcp.sh dev add '*'\n"
-    printf "Example: bash config_client_api_ip_whitelist_gcp.sh dev remove 32.190.239.181\n"
+    printf "Usage: bash config_client_api_ip_whitelist.sh [dev|staging|sandbox|exp|spring|summer|mainnet] [get|add|remove] [<IP Address>]\n"
+    printf "Example: bash config_client_api_ip_whitelist.sh dev get\n"
+    printf "Example: bash config_client_api_ip_whitelist.sh dev add 32.190.239.181\n"
+    printf "Example: bash config_client_api_ip_whitelist.sh dev add '*'\n"
+    printf "Example: bash config_client_api_ip_whitelist.sh dev remove 32.190.239.181\n"
     printf "\n"
     exit
 }
@@ -14,7 +14,7 @@ function usage() {
 if [[ $# -lt 2 ]] || [[ $# -gt 3 ]]; then
     usage
 fi
-printf "\n[[[[[ config_client_api_ip_whitelist_gcp.sh ]]]]]\n\n"
+printf "\n[[[[[ config_client_api_ip_whitelist.sh ]]]]]\n\n"
 
 if [[ "$1" = 'dev' ]] || [[ "$1" = 'staging' ]] || [[ "$1" = 'sandbox' ]] || [[ "$1" = 'exp' ]] || [[ "$1" = 'spring' ]] || [[ "$1" = 'summer' ]] || [[ "$1" = 'mainnet' ]]; then
     SEASON="$1"
@@ -26,6 +26,11 @@ printf "SEASON=$SEASON\n"
 
 if [[ "$2" = 'get' ]]; then
     COMMAND="$2"
+    IP_ADDR="$3"
+    if [[ ! "$IP_ADDR" = "" ]]; then
+        printf "\nInvalid argument: $IP_ADDR\n"
+        usage
+    fi
 elif [[ "$2" = 'add' ]] || [[ "$2" = 'remove' ]]; then
     COMMAND="$2"
     IP_ADDR="$3"
