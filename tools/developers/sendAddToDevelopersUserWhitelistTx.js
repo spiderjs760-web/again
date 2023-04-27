@@ -6,7 +6,7 @@ const PathUtil = require('../../common/path-util');
 const { signAndSendTx, confirmTransaction } = require('../util');
 let config = {};
 
-function buildMessageTxBody(timestamp, address) {
+function buildTxBody(timestamp, address) {
   const userPath = PathUtil.getDevelopersRestFunctionsUserWhitelistUserPath(address);
   return {
     operation: {
@@ -28,7 +28,7 @@ async function sendTransaction() {
     console.log(`The developer address is NOT a checksum address: ${config.developerAddr}`);
     process.exit(0);
   }
-  const txBody = buildMessageTxBody(timestamp, config.developerAddr);
+  const txBody = buildTxBody(timestamp, config.developerAddr);
   console.log(`txBody: ${JSON.stringify(txBody, null, 2)}`);
 
   const txInfo = await signAndSendTx(config.endpointUrl, txBody, config.serviceOwnerPrivateKey);
